@@ -13,15 +13,15 @@
 # Based on sensor value, generate message to feedback physical state
 
 import random as r
+import time
 
 def generate_machine_states(machine_id):
 
     power_state = ["ON", "OFF"]
-    battery_level = ["LOW", "MEDIUM", "HIGH"]
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
-                "Battery": r.choice(battery_level),
+                "Battery": str(round(r.random(),2)*100) + "%",
                 "Status": "Normal"
                 }
 
@@ -91,8 +91,12 @@ if __name__ == "__main__":
         print_machine_data(row)
         print("---")
 
-    for row in machine_fleet:
-        print("Machine " + row["Machine ID"])
-        check_machine_data(row)
-        cut_off_power(row)
-        print("------")
+    while True:
+        for row in machine_fleet:
+            print("Machine " + row["Machine ID"])
+            check_machine_data(row)
+            cut_off_power(row)
+            print("------")
+            
+        print("========================")
+        time.sleep(5)
