@@ -21,7 +21,8 @@ def generate_machine_states(machine_id):
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
-                "Battery": r.choice(battery_level)
+                "Battery": r.choice(battery_level),
+                "Status": "Normal"
                 }
 
     power_switch_voltage = 0
@@ -48,22 +49,38 @@ def print_machine_data(machine_data):
     print("Power state is " + machine_data["Power"])
     print("Battery level is " + machine_data["Battery"])
 
-def check_machine_data(machine_data):
-    # Logic check on generated number and output message:
-    if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
-        print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V")
+def check_machine_data(machine_data):    
+    # Check if machine is ON/OFF. If OFF, no updates to status_level.
+    if machine_data["Power"] == "OFF":
+        print(machine_data)
+        print("Machine is OFF.")
 
+    # If machine is ON, check voltage & current, and update status_level.
     else:
-        print("Power supply is normal, at " + str(machine_data["Power Switch Voltage"]) + "V")
+        # Logic check on generated number and output message:
+        if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
+            print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V")
+            machine_data["Status"] = "Warning"
 
-    # Logic check on generated number and output message:
-    if machine_data["Current Draw"] > 100:
-        print("Current output is too high, at " + str(machine_data["Current Draw"]) + "A")
+        else:
+            print("Power supply is normal, at " + str(machine_data["Power Switch Voltage"]) + "V")
 
-    else:
-        print("Current output is normal, at " + str(machine_data["Current Draw"]) + "A")
+        # Logic check on generated number and output message:
+        if machine_data["Current Draw"] > 100:
+            print("Current output is too high, at " + str(machine_data["Current Draw"]) + "A")
+            machine_data["Status"] = "Critical"
 
-machine_id_list = ["A", "B", "C"]
+        else:
+            print("Current output is normal, at " + str(machine_data["Current Draw"]) + "A")
+
+def cut_off_power(machine_data):
+    if machine_data["Status"] == "Critical":
+        machine_data["Power"] = "OFF"
+        print("Machine was in Critical status, switching off Power...")
+
+machine_id_list = ["A",
+                   "B", 
+                   "C"]
 machine_fleet = []
 
 for i in machine_id_list:
@@ -75,6 +92,7 @@ for row in machine_fleet:
 for row in machine_fleet:
     print("Machine " + row["Machine ID"])
     check_machine_data(row)
+    cut_off_power(row)
 
 if __name__ == "__main__":
     print("Simulator Starting...")
