@@ -83,16 +83,16 @@ machine_id_list = ["A",
                    "C"]
 machine_fleet = []
 
-for i in machine_id_list:
-    machine_fleet.append(generate_machine_states(i))
-
-for row in machine_fleet:
-    print_machine_data(row)
-
-for row in machine_fleet:
-    print("Machine " + row["Machine ID"])
-    check_machine_data(row)
-    cut_off_power(row)
-
 if __name__ == "__main__":
-    print("Simulator Starting...")
+    for i in machine_id_list:
+        machine_fleet.append(generate_machine_states(i))
+
+    for row in machine_fleet:
+        print_machine_data(row)
+        print("---")
+
+    for row in machine_fleet:
+        print("Machine " + row["Machine ID"])
+        check_machine_data(row)
+        cut_off_power(row)
+        print("------")
