@@ -48,6 +48,7 @@ def print_machine_data(machine_data):
     print("Power state is " + machine_data["Power"])
     print("Battery level is " + machine_data["Battery"])
 
+def check_machine_data(machine_data):
     # Logic check on generated number and output message:
     if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
         print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V")
@@ -70,6 +71,10 @@ for i in machine_id_list:
 
 for row in machine_fleet:
     print_machine_data(row)
+
+for row in machine_fleet:
+    print("Machine " + row["Machine ID"])
+    check_machine_data(row)
 
 if __name__ == "__main__":
     print("Simulator Starting...")
