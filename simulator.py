@@ -68,8 +68,11 @@ def check_machine_data(machine_data):
     return status_level
 
 def cut_off_power(machine_data):
+    print(check_machine_data(machine_data)) # print status_level before cutting power
     if check_machine_data(machine_data) == "Critical":
         machine_data["Power"] = "OFF"
+        print("Machine was in Critical status, switching off Power...")
+
 
 
 
