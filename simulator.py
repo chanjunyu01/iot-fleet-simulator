@@ -50,21 +50,29 @@ def print_machine_data(machine_data):
 
 def check_machine_data(machine_data):
     status_level = "Normal"
-    # Logic check on generated number and output message:
-    if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
-        print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V")
-        status_level = "Warning"
+    
+    # Check if machine is ON/OFF. If OFF, no updates to status_level.
+    if machine_data["Power"] == "OFF":
+        print(machine_data)
+        print("Machine is OFF.")
 
+    # If machine is ON, check voltage & current, and update status_level.
     else:
-        print("Power supply is normal, at " + str(machine_data["Power Switch Voltage"]) + "V")
+        # Logic check on generated number and output message:
+        if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
+            print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V")
+            status_level = "Warning"
 
-    # Logic check on generated number and output message:
-    if machine_data["Current Draw"] > 100:
-        print("Current output is too high, at " + str(machine_data["Current Draw"]) + "A")
-        status_level = "Critical"
+        else:
+            print("Power supply is normal, at " + str(machine_data["Power Switch Voltage"]) + "V")
 
-    else:
-        print("Current output is normal, at " + str(machine_data["Current Draw"]) + "A")
+        # Logic check on generated number and output message:
+        if machine_data["Current Draw"] > 100:
+            print("Current output is too high, at " + str(machine_data["Current Draw"]) + "A")
+            status_level = "Critical"
+
+        else:
+            print("Current output is normal, at " + str(machine_data["Current Draw"]) + "A")
     return status_level
 
 def cut_off_power(machine_data):
@@ -73,13 +81,9 @@ def cut_off_power(machine_data):
         machine_data["Power"] = "OFF"
         print("Machine was in Critical status, switching off Power...")
 
-
-
-
 machine_id_list = ["A",
                    "B", 
                    "C"]
-
 machine_fleet = []
 
 for i in machine_id_list:
