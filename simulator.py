@@ -21,7 +21,7 @@ def generate_machine_states(machine_id):
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
-                "Battery": round(r.random(),2),
+                "Battery": round(r.random(),3),
                 "Status": "Normal"
                 }
 
@@ -57,6 +57,7 @@ def check_machine_data(machine_data):
 
     # If machine is ON, check voltage & current, and update status_level.
     else:
+        print(machine_data)
         # Logic check on generated number and output message:
         if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
             print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V")
@@ -77,6 +78,15 @@ def cut_off_power(machine_data):
     if machine_data["Status"] == "Critical":
         machine_data["Power"] = "OFF"
         print("Machine was in Critical status, switching off Power...")
+        machine_data["Status"] = "Shutdown due to Critical"
+
+def battery_drain(machine_data):
+    if machine_data["Power"] == "ON":
+        machine_data["Battery"] -= 0.05
+
+    else:
+        machine_data["Battery"] -= 0.01
+
 
 machine_id_list = ["A",
                    "B", 
@@ -96,7 +106,7 @@ if __name__ == "__main__":
             print("Machine " + row["Machine ID"])
             check_machine_data(row)
             cut_off_power(row)
-            row["Battery"] -= 0.01
+            battery_drain(row)
             print("------")
 
         print("========================")
