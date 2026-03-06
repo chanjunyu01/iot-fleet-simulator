@@ -21,7 +21,8 @@ def generate_machine_states(machine_id):
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
-                "Battery": r.choice(battery_level)
+                "Battery": r.choice(battery_level),
+                "Status": "Normal"
                 }
 
     power_switch_voltage = 0
@@ -48,9 +49,7 @@ def print_machine_data(machine_data):
     print("Power state is " + machine_data["Power"])
     print("Battery level is " + machine_data["Battery"])
 
-def check_machine_data(machine_data):
-    status_level = "Normal"
-    
+def check_machine_data(machine_data):    
     # Check if machine is ON/OFF. If OFF, no updates to status_level.
     if machine_data["Power"] == "OFF":
         print(machine_data)
@@ -61,7 +60,7 @@ def check_machine_data(machine_data):
         # Logic check on generated number and output message:
         if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
             print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V")
-            status_level = "Warning"
+            machine_data["Status"] = "Warning"
 
         else:
             print("Power supply is normal, at " + str(machine_data["Power Switch Voltage"]) + "V")
@@ -69,15 +68,13 @@ def check_machine_data(machine_data):
         # Logic check on generated number and output message:
         if machine_data["Current Draw"] > 100:
             print("Current output is too high, at " + str(machine_data["Current Draw"]) + "A")
-            status_level = "Critical"
+            machine_data["Status"] = "Critical"
 
         else:
             print("Current output is normal, at " + str(machine_data["Current Draw"]) + "A")
-    return status_level
 
 def cut_off_power(machine_data):
-    print(check_machine_data(machine_data)) # print status_level before cutting power
-    if check_machine_data(machine_data) == "Critical":
+    if machine_data["Status"] == "Critical":
         machine_data["Power"] = "OFF"
         print("Machine was in Critical status, switching off Power...")
 
