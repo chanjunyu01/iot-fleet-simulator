@@ -75,10 +75,14 @@ def check_machine_data(machine_data):
             print("Current output is normal, at " + str(machine_data["Current Draw"]) + "A")
 
 def cut_off_power(machine_data):
+    # if detected machine is over-current, cut off power:
     if machine_data["Status"] == "Critical":
         machine_data["Power"] = "OFF"
-        print("Machine was in Critical status, switching off Power...")
-        machine_data["Status"] = "Shutdown due to Critical"
+        machine_data["Power Switch Voltage"] = 0
+        machine_data["Current Draw"] = 0
+
+        print("Machine is in Critical status, switching off Power...")
+        machine_data["Status"] = "Shutdown due to over-current" # feedback to user that there has been an over-current issue.
 
 def battery_drain(machine_data):
     if machine_data["Power"] == "ON":
