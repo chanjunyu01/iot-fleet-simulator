@@ -67,7 +67,16 @@ def check_machine_data(machine_data):
         print("Current output is normal, at " + str(machine_data["Current Draw"]) + "A")
     return status_level
 
-machine_id_list = ["A", "B", "C"]
+def cut_off_power(machine_data):
+    if check_machine_data(machine_data) == "Critical":
+        machine_data["Power"] = "OFF"
+
+
+
+machine_id_list = ["A",
+                   "B", 
+                   "C"]
+
 machine_fleet = []
 
 for i in machine_id_list:
@@ -79,8 +88,7 @@ for row in machine_fleet:
 for row in machine_fleet:
     print("Machine " + row["Machine ID"])
     check_machine_data(row)
-
-
+    cut_off_power(row)
 
 if __name__ == "__main__":
     print("Simulator Starting...")
