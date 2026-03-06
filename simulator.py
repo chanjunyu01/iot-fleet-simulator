@@ -21,7 +21,7 @@ def generate_machine_states(machine_id):
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
-                "Battery": round(r.random(),2)*100,
+                "Battery": round(r.random(),2),
                 "Status": "Normal"
                 }
 
@@ -96,8 +96,8 @@ if __name__ == "__main__":
             print("Machine " + row["Machine ID"])
             check_machine_data(row)
             cut_off_power(row)
+            row["Battery"] -= 0.01
             print("------")
-            
 
         print("========================")
         time.sleep(5)
