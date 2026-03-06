@@ -13,16 +13,17 @@
 # Based on sensor value, generate message to feedback physical state
 
 import random as r
+import time
 
 def generate_machine_states(machine_id):
 
     power_state = ["ON", "OFF"]
-    battery_level = ["LOW", "MEDIUM", "HIGH"]
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
-                "Battery": r.choice(battery_level),
-                "Status": "Normal"
+                "Battery": round(r.random(),3),
+                "Status": "Normal",
+                "Warning Count": 0
                 }
 
     power_switch_voltage = 0
@@ -47,7 +48,7 @@ def generate_machine_states(machine_id):
 def print_machine_data(machine_data):
     print("Machine_" + machine_data["Machine ID"])
     print("Power state is " + machine_data["Power"])
-    print("Battery level is " + machine_data["Battery"])
+    print("Battery level is " + str(machine_data["Battery"]*100) + "%")
 
 def check_machine_data(machine_data):    
     # Check if machine is ON/OFF. If OFF, no updates to status_level.
@@ -57,42 +58,71 @@ def check_machine_data(machine_data):
 
     # If machine is ON, check voltage & current, and update status_level.
     else:
+        print(machine_data)
         # Logic check on generated number and output message:
         if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
-            print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V")
             machine_data["Status"] = "Warning"
+            machine_data["Warning Count"] += 1
+            print("Power supply is unusual, at " + str(machine_data["Power Switch Voltage"]) + "V. Warning status count +1.")
 
         else:
             print("Power supply is normal, at " + str(machine_data["Power Switch Voltage"]) + "V")
 
         # Logic check on generated number and output message:
         if machine_data["Current Draw"] > 100:
-            print("Current output is too high, at " + str(machine_data["Current Draw"]) + "A")
             machine_data["Status"] = "Critical"
+            print("Current output is too high, at " + str(machine_data["Current Draw"]) + "A. Setting status to Critical.")
 
         else:
             print("Current output is normal, at " + str(machine_data["Current Draw"]) + "A")
 
 def cut_off_power(machine_data):
-    if machine_data["Status"] == "Critical":
         machine_data["Power"] = "OFF"
-        print("Machine was in Critical status, switching off Power...")
+        machine_data["Power Switch Voltage"] = 0
+        machine_data["Current Draw"] = 0
+
+def battery_drain(machine_data):
+    if machine_data["Power"] == "ON":
+        machine_data["Battery"] -= 0.05
+
+    else:
+        machine_data["Battery"] -= 0.01
+
+def check_over_current(machine_data):
+    #  if detected machine is over-current, cut off power:
+    if machine_data["Status"] == "Critical":
+        cut_off_power(machine_data)
+        print("Machine is in Critical status, switching off Power...")
+        machine_data["Status"] = "Shutdown due to over-current"
+
+def check_warning_count(machine_data):
+    # if warning state > 3 times:
+    if machine_data["Status"] == "Warning" and machine_data["Warning Count"] > 3:
+        cut_off_power(machine_data)
+        print("Machine in Warning state for more than 3 times. Switching off Power ...")
+        machine_data["Status"] = "Shutdown due to irregular voltage"
 
 machine_id_list = ["A",
                    "B", 
                    "C"]
 machine_fleet = []
 
-for i in machine_id_list:
-    machine_fleet.append(generate_machine_states(i))
-
-for row in machine_fleet:
-    print_machine_data(row)
-
-for row in machine_fleet:
-    print("Machine " + row["Machine ID"])
-    check_machine_data(row)
-    cut_off_power(row)
-
 if __name__ == "__main__":
-    print("Simulator Starting...")
+    for i in machine_id_list:
+        machine_fleet.append(generate_machine_states(i))
+
+    for row in machine_fleet:
+        print_machine_data(row)
+        print("---")
+
+    while True:
+        for row in machine_fleet:
+            print("Machine " + row["Machine ID"])
+            check_machine_data(row)
+            check_over_current(row)
+            check_warning_count(row)
+            battery_drain(row)
+            print("------")
+
+        print("========================")
+        time.sleep(5)
