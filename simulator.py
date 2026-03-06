@@ -21,7 +21,7 @@ def generate_machine_states(machine_id):
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
-                "Battery": str(round(r.random(),2)*100) + "%",
+                "Battery": round(r.random(),2)*100,
                 "Status": "Normal"
                 }
 
@@ -47,7 +47,7 @@ def generate_machine_states(machine_id):
 def print_machine_data(machine_data):
     print("Machine_" + machine_data["Machine ID"])
     print("Power state is " + machine_data["Power"])
-    print("Battery level is " + machine_data["Battery"])
+    print("Battery level is " + str(machine_data["Battery"]*100) + "%")
 
 def check_machine_data(machine_data):    
     # Check if machine is ON/OFF. If OFF, no updates to status_level.
@@ -98,5 +98,6 @@ if __name__ == "__main__":
             cut_off_power(row)
             print("------")
             
+
         print("========================")
         time.sleep(5)
