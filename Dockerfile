@@ -1,0 +1,18 @@
+FROM python:3.13.12-slim-bookworm
+
+WORKDIR /app
+RUN groupadd developer && \
+    useradd -m -g developer cjy
+
+# install relevant libraries (if necessary)  
+COPY ./requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy simulator files and set ownership to cjy and developer group.
+COPY --chown=cjy:developer machine_initialisation.py machine_logic.py main.py .
+
+# to flush python script output to the terminal output instead of buffering up
+ENV PYTHONUNBUFFERED=1 
+
+USER cjy
+CMD ["python3", "main.py"]
