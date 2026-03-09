@@ -82,8 +82,15 @@ def cut_off_power(machine_data):
         machine_data["Current Draw"] = 0
 
 def battery_drain(machine_data):
-    if machine_data["Power"] == "ON":
+    if machine_data["Battery"] > 0.05 and machine_data["Power"] == "ON":
         machine_data["Battery"] -= 0.05
+
+    elif machine_data["Battery"] <= 0.05 and machine_data["Power"] == "ON":
+        cut_off_power(machine_data)
+        machine_data["Status"] = "Shutdown due to Low Battery"
+
+    elif machine_data["Battery"] < 0.01:
+        machine_data["Status"] = "Battery is drained to 0."
 
     else:
         machine_data["Battery"] -= 0.01
