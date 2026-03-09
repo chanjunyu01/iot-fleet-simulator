@@ -2,7 +2,7 @@
 run_tests:
   image: python:3.13.12-slim-bookworm
   before_script:
-    - sudo apt-get update
+    - apt-get update
 
   script:
     - pytest
