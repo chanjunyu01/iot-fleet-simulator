@@ -3,6 +3,7 @@ run_tests:
   image: python:3.13.12-slim-bookworm
   before_script:
     - apt-get update
-
+    - pip install -r requirements.txt
+    
   script:
     - pytest
