@@ -1,16 +1,14 @@
 # Physical states of electric machine
-# POWER SWITCH: ON / OFF
-# WORKING STATE: IDLE / OPERATING
-# BATTERY LEVEL: 0 - 25%, 26 - 50%, 51 - 75%, 76 - 100%
+# POWER SWITCH: ON / OFF.
+# BATTERY LEVEL: Random generated.
 
 # SENSOR VARIABLES
-# POWER SWITCH: 11 - 13V normal range
-# WORKING STATE: Current draw = 0 A at idle, current draw > 0 and < 100 A during operation
-# BATTERY LEVEL: 0 - 25%, 26 - 50%, 51 - 75%, 76 - 100%
+# POWER SWITCH: 11 - 13V is normal range.
+# CURRENT DRAW = 0 A at idle, current draw > 0 and < 100 A during operation is normal.
 
-# Initialise machine physical states
-# Based on physical states, generate a logical sensor value
-# Based on sensor value, generate message to feedback physical state
+# Initialise machine physical states and sensor values.
+# Simulate telemetric devices by pulling data from machine every 5s.
+# Based on sensor values, generate status in log history and act accordingly.
 
 import random as r
 import time
