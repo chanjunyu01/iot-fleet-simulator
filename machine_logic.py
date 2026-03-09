@@ -1,14 +1,13 @@
 def print_machine_data(machine_data):
     print("Machine_" + machine_data["Machine ID"])
-    print("Power state is " + machine_data["Power"])
-    print("Status Log:" + str(list(machine_data["Status"])))
-    print("Battery level is " + str(round(machine_data["Battery"]*100, 1)) + "%")
+    print("Power = " + machine_data["Power"])
+    print("Status Log: " + str(list(machine_data["Status"])))
+    print("Battery = " + str(round(machine_data["Battery"]*100, 1)) + "%")
 
 def check_machine_data(machine_data):    
     # Check if machine is ON/OFF. If OFF, no updates to status_level.
     if machine_data["Power"] == "OFF":
         print_machine_data(machine_data)
-        print("Machine is OFF.")
 
     # If machine is ON, check voltage & current, and update status_level.
     else:
@@ -36,18 +35,21 @@ def cut_off_power(machine_data):
         machine_data["Current Draw"] = 0
 
 def battery_drain(machine_data):
-    if machine_data["Battery"] > 0.05 and machine_data["Power"] == "ON":
-        machine_data["Battery"] -= 0.05
+    if machine_data["Power"] == "ON":
+        if machine_data["Battery"] > 0.05:
+            machine_data["Battery"] -= 0.05
 
-    elif machine_data["Battery"] <= 0.05 and machine_data["Power"] == "ON":
-        cut_off_power(machine_data)
-        machine_data["Status"] = "Shutdown due to Low Battery"
+        elif machine_data["Battery"] <= 0.05:
+            cut_off_power(machine_data)
+            machine_data["Status"].append("Shutdown due to Low Battery")
 
-    elif machine_data["Battery"] < 0.01:
-        machine_data["Status"] = "Battery is drained to 0."
+    if machine_data["Power"] == "OFF":
+        if machine_data["Status"][-1] != "Battery is drained to less than 1%.":
+            if machine_data["Battery"] >= 0.01:
+                machine_data["Battery"] -= 0.01
 
-    else:
-        machine_data["Battery"] -= 0.01
+            else:
+                machine_data["Status"].append("Battery is drained to less than 1%.")
 
 def check_over_current(machine_data):
     #  if detected machine is over-current, cut off power:
