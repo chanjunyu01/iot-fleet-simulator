@@ -21,7 +21,7 @@ def generate_machine_states(machine_id):
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
-                "Battery": round(r.random(),3),
+                "Battery": r.random(),
                 "Status": status_log, # assume machine always initialise with Normal
                 "Warning Count": 0
                 }
@@ -49,7 +49,7 @@ def print_machine_data(machine_data):
     print("Machine_" + machine_data["Machine ID"])
     print("Power state is " + machine_data["Power"])
     print("Status Log:" + str(list(machine_data["Status"])))
-    print("Battery level is " + str(machine_data["Battery"]*100) + "%")
+    print("Battery level is " + str(round(machine_data["Battery"]*100, 1)) + "%")
 
 def check_machine_data(machine_data):    
     # Check if machine is ON/OFF. If OFF, no updates to status_level.
@@ -123,6 +123,9 @@ if __name__ == "__main__":
     for row in machine_fleet:
         print_machine_data(row)
         print("---")
+
+    print("====Initialised Machines Data====")    
+    time.sleep(10)
 
     while True:
         for row in machine_fleet:
