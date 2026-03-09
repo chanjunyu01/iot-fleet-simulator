@@ -12,11 +12,12 @@
 
 import random as r
 import time
+from collections import deque
 
 def generate_machine_states(machine_id):
 
     power_state = ["ON", "OFF"]
-    status_log = ["Normal"]
+    status_log = deque(["Normal"], maxlen=10)
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
@@ -47,17 +48,18 @@ def generate_machine_states(machine_id):
 def print_machine_data(machine_data):
     print("Machine_" + machine_data["Machine ID"])
     print("Power state is " + machine_data["Power"])
+    print("Status Log:" + str(list(machine_data["Status"])))
     print("Battery level is " + str(machine_data["Battery"]*100) + "%")
 
 def check_machine_data(machine_data):    
     # Check if machine is ON/OFF. If OFF, no updates to status_level.
     if machine_data["Power"] == "OFF":
-        print(machine_data)
+        print_machine_data(machine_data)
         print("Machine is OFF.")
 
     # If machine is ON, check voltage & current, and update status_level.
     else:
-        print(machine_data)
+        print_machine_data(machine_data)
         # Logic check on generated number and output message:
         if machine_data["Power Switch Voltage"] < 11 or machine_data["Power Switch Voltage"] > 13:
             machine_data["Status"].append("Warning")
@@ -108,6 +110,7 @@ def check_warning_count(machine_data):
         print("Machine in Warning state for more than 3 times. Switching off Power ...")
         machine_data["Status"].append("Shutdown due to irregular voltage")
 
+
 machine_id_list = ["A",
                    "B", 
                    "C"]
@@ -123,7 +126,6 @@ if __name__ == "__main__":
 
     while True:
         for row in machine_fleet:
-            print("Machine " + row["Machine ID"])
             check_machine_data(row)
             check_over_current(row)
             check_warning_count(row)
