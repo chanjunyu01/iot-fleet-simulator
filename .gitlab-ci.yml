@@ -1,5 +1,12 @@
+# stages
+
+stages:
+  - test_stage
+  - build_stage
+
 # job 1
 run_tests:
+  stage: test_stage
   image: python:3.13.12-slim-bookworm
   before_script:
     - apt-get update
@@ -7,3 +14,18 @@ run_tests:
     
   script:
     - pytest
+
+
+# job 2
+build_image:
+  stage: build_stage
+  image: docker:29.3
+  services: 
+    - docker:29.3-dind
+  
+  before_script:
+    - echo "$CI_JOB_TOKEN" | docker login -u gitlab-ci-token --password-stdin $CI_REGISTRY
+  
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .
+    - docker image push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
