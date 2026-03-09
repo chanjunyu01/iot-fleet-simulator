@@ -9,7 +9,7 @@ COPY ./requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # copy simulator files and set ownership to cjy and developer group.
-COPY --chown=cjy:developer machine_initialisation.py machine_logic.py main.py .
+COPY --chown=cjy:developer /app/machine_initialisation.py /app/machine_logic.py /app/main.py .
 
 # to flush python script output to the terminal output instead of buffering up
 ENV PYTHONUNBUFFERED=1 
