@@ -16,4 +16,4 @@ ENV PYTHONUNBUFFERED=1
 ENV MACHINE_IDS="DEFAULT_A, DEFAULT_B, DEFAULT_C"
 
 USER cjy
-CMD ["python3", "main.py"]
+CMD [ "python3", "-m", "streamlit", "run", "app/dashboard.py" ]
