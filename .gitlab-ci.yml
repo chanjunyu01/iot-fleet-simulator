@@ -27,7 +27,9 @@ build_image:
   
   script:
     - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .
+    - docker tag $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:latest
     - docker image push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+    - docker image push $CI_REGISTRY_IMAGE:latest
 
 # job 3:
 deploy_app:
