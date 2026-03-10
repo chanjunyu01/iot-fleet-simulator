@@ -1,10 +1,11 @@
 import random as r
-from collections import deque
+# from collections import deque
 
 def generate_machine_states(machine_id):
 
     power_state = ["ON", "OFF"]
-    status_log = deque(["Normal"], maxlen=10)
+    # status_log = deque(["Normal"], maxlen=10)
+    status_log = ["Normal"]
 
     machine_data = {"Machine ID": machine_id,
                 "Power": r.choice(power_state),
