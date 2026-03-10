@@ -9,7 +9,7 @@ from machine_logic import check_machine_data, check_over_current, check_warning_
 
 # Page Config
 st.set_page_config(page_title="Fleet Dashboard")
-st.title("IoT Fleet Simulator Dashboard")
+st.title("IoT Fleet Simulator Dashboard v1.0")
 
 # Setting up memory (session state)
 if "telemetry" not in st.session_state:
