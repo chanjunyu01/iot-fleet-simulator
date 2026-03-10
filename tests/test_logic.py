@@ -5,7 +5,7 @@ from collections import deque
 test_machine_data = {"Machine ID": "Test",
                 "Power": "ON",
                 "Battery": 0.5,
-                "Status": deque(["Test"]),
+                "Status": ["Test"],
                 "Warning Count": 123
                 }
 
@@ -31,7 +31,7 @@ def test_battery_drain_OFF():
     test_machine_data_2= {"Machine ID": "Test",
                 "Power": "OFF",
                 "Battery": 0.005,
-                "Status": deque(["Test"]),
+                "Status": ["Test"],
                 "Warning Count": 123
                 }
     
