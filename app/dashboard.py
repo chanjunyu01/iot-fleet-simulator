@@ -2,8 +2,8 @@ import streamlit as st
 import pandas as pd
 import time
 # from app.main import machine_id_list
-from app.machine_initialisation import generate_machine_states
-from app.machine_logic import check_machine_data, check_over_current, check_warning_count, battery_drain
+from machine_initialisation import generate_machine_states
+from machine_logic import check_machine_data, check_over_current, check_warning_count, battery_drain
 
 
 
