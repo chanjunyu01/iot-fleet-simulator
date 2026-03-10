@@ -1,7 +1,7 @@
 def print_machine_data(machine_data):
     print("Machine_" + machine_data["Machine ID"])
     print("Power = " + machine_data["Power"])
-    print("Status Log: " + str(list(machine_data["Status"])))
+    print("Status Log: " + str(machine_data["Status"]))
     print("Battery = " + str(round(machine_data["Battery"]*100, 1)) + "%")
 
 def check_machine_data(machine_data):    
