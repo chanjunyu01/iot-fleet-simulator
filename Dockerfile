@@ -12,7 +12,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=cjy:developer /app/machine_initialisation.py /app/machine_logic.py /app/main.py .
 
 # to flush python script output to the terminal output instead of buffering up
-ENV PYTHONUNBUFFERED=1 
+ENV PYTHONUNBUFFERED=1
+ENV MACHINE_IDS="DEFAULT_A, DEFAULT_B, DEFAULT_C"
 
 USER cjy
 CMD ["python3", "main.py"]
