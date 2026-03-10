@@ -41,4 +41,4 @@ deploy_app:
     - docker stop iot-fleet-simulator || true
     - docker rm iot-fleet-simulator || true
     - docker pull $CI_REGISTRY_IMAGE:latest
-    - docker run -d -p 8501:8501 --name iot-fleet-simulator $CI_REGISTRY_IMAGE:latest
+    - docker run -d -p 8501:8501 --restart unless-stopped --name iot-fleet-simulator $CI_REGISTRY_IMAGE:latest
