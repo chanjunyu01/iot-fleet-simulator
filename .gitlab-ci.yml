@@ -1,8 +1,8 @@
 # stages
-
 stages:
   - test_stage
   - build_stage
+  - deploy_stage
 
 # job 1
 run_tests:
@@ -14,7 +14,6 @@ run_tests:
     
   script:
     - pytest
-
 
 # job 2
 build_image:
@@ -28,4 +27,18 @@ build_image:
   
   script:
     - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .
+    - docker tag $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:latest
     - docker image push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+    - docker image push $CI_REGISTRY_IMAGE:latest
+
+# job 3:
+deploy_app:
+  stage: deploy_stage
+  tags: 
+    - iot-sim-runner-wsl2
+  script:
+    - echo "$CI_JOB_TOKEN" | docker login -u gitlab-ci-token --password-stdin $CI_REGISTRY
+    - docker stop iot-fleet-simulator || true
+    - docker rm iot-fleet-simulator || true
+    - docker pull $CI_REGISTRY_IMAGE:latest
+    - docker run -d -p 8501:8501 --name iot-fleet-simulator $CI_REGISTRY_IMAGE:latest
