@@ -1,6 +1,7 @@
 # IoT Fleet Simulator
 This is a simple browser-based simulator for simulating a telemetric app that monitors machinery's operation data (e.g. Battery Level), displayed on a dashboard.
 
+![Sample Dashboard](Sample_UI.png)
 
 ## Machine Data Generation (Initialisation)
 I started with a simple model of an electrical machine, with physical states like **Power ON/OFF** and **Battery Level** that are randomly generated every time the simulator is started.
@@ -21,7 +22,12 @@ There are a few functions that runs behind-the-scenes as the script is running.
 
 - **Battery Drain**: Depending on the state of the machine, the battery_drain function will continue to drain the battery, until < 1% of battery left.
 - **Check Over-current**: If the Status of the machine is "Critical", a cut-off function will run and switch off the power supply of the machine.
+
+![Sample Over Current](Shutdown_due_to_over-current.png)
+
 - **Check Irregular Voltage**: If the machine's voltage across the system is irregular (i.e. outside of pre-defined range), the system will flag a "Warning". If "Warning" is flagged more than 3 times, the cut-off function will run and switch off power.
+
+![Sample Irregular Voltage](shutdown_irregular_voltage_gif.gif)
 
 ## Data Visualisation
 The machinery's data is displayed in 2 formats: line graph, and table.
